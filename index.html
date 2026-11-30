@@ -1,29 +1,249 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saphi Özel TV Portalı</title>
+<title>TurgutTV OS - Saphi Pro Launcher</title>
 <style>
-  body { background-color: #0f172a; color: #f8fafc; font-family: sans-serif; margin: 0; padding: 30px; text-align: center; }
-  h1 { color: #38bdf8; font-size: 28px; margin-bottom: 10px; }
-  p { color: #94a3b8; margin-bottom: 30px; }
-  .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; max-width: 1000px; margin: auto; }
-  .card { background: #1e293b; border: 2px solid #334155; border-radius: 15px; width: 200px; padding: 25px 15px; text-decoration: none; color: white; font-size: 18px; font-weight: bold; transition: 0.2s; }
-  .card:focus, .card:hover { background: #2563eb; border-color: #60a5fa; transform: scale(1.05); outline: none; }
-  .desc { font-size: 12px; font-weight: normal; color: #cbd5e1; margin-top: 8px; display: block; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top left, #1e293b, #090d16 75%);
+    color: #f8fafc;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    padding: 35px 50px;
+    overflow-x: hidden;
+  }
+  /* Üst Bilgi Çubuğu (Status Bar) */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+  }
+  .brand { display: flex; align-items: center; gap: 15px; }
+  .logo-badge {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+  }
+  .subtitle { color: #94a3b8; font-size: 15px; }
+  .clock-box { text-align: right; }
+  #clock { font-size: 28px; font-weight: 700; color: #e2e8f0; letter-spacing: 1px; }
+  #date { font-size: 13px; color: #64748b; margin-top: 2px; }
+
+  /* Kategori Başlıkları */
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin: 25px 0 15px 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .section-title span { width: 8px; height: 8px; background: #38bdf8; border-radius: 50%; display: inline-block; }
+
+  /* Uygulama Kartları Izgarası */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+  .app-card {
+    position: relative;
+    width: 240px;
+    height: 145px;
+    background: rgba(30, 41, 59, 0.75);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 20px;
+    text-decoration: none;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  /* TV Kumandası Focus ve Fare Hover Efekti */
+  .app-card:focus, .app-card:hover {
+    outline: none;
+    transform: scale(1.08);
+    border-color: #38bdf8;
+    background: linear-gradient(145deg, #1e3a8a, #1e293b);
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.35);
+    z-index: 10;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: center; }
+  .icon { font-size: 34px; }
+  .tag {
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: #93c5fd;
+    font-weight: 600;
+  }
+  .app-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .app-desc { font-size: 12px; color: #94a3b8; line-height: 1.3; }
+
+  /* Alt Bilgi (Kumanda İpucu) */
+  .footer {
+    margin-top: 45px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #64748b;
+  }
+  .key-hint { background: #1e293b; padding: 3px 8px; border-radius: 5px; color: #cbd5e1; border: 1px solid #334155; }
 </style>
 </head>
 <body>
-  <h1>🚀 ÖZEL SAPHİ TV MERKEZİ</h1>
-  <p>Kumanda yön tuşları veya fare ile seçiminizi yapın</p>
-  <div class="grid">
-    <a href="https://copy.sh" class="card">💻 Sanal Bilgisayar<span class="desc">Win 98, KolibriOS, Doom</span></a>
-    <a href="https://webvm.io" class="card">🐧 Debian Linux<span class="desc">Tam Yetkili Terminal</span></a>
-    <a href="https://instant.io" class="card">🎬 Torrent Sinema<span class="desc">İndirmeden Video Akışı</span></a>
-    <a href="https://frogfind.com" class="card">🌐 Retro Tarayıcı<span class="desc">Hızlı Metin Tabanlı Web</span></a>
-    <a href="https://play2048.co" class="card">🎮 2048 Oyunu<span class="desc">Kumanda Yön Tuşlu Oyun</span></a>
-    <a href="https://hextris.io" class="card">🕹️ Hextris Arcade<span class="desc">Hızlı Refleks Oyunu</span></a>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo-badge">TURGUT TV OS</div>
+      <div class="subtitle">Saphi Pro Bulut & Sistem Başlatıcı v2.0</div>
+    </div>
+    <div class="clock-box">
+      <div id="clock">00:00</div>
+      <div id="date">Yükleniyor...</div>
+    </div>
   </div>
+
+  <!-- KATEGORİ 1: SİSTEM VE BULUT BİLGİSAYAR -->
+  <div class="section-title"><span></span> İşletim Sistemleri & Bulut Araçları</div>
+  <div class="row">
+    <a href="https://copy.sh" class="app-card" id="first-card">
+      <div class="card-top"><span class="icon">💻</span><span class="tag">x86 EMÜLATÖR</span></div>
+      <div>
+        <div class="app-title">Sanal Bilgisayar</div>
+        <div class="app-desc">Win 98, KolibriOS, FreeDOS & Doom çalıştır</div>
+      </div>
+    </a>
+
+    <a href="https://webvm.io" class="app-card">
+      <div class="card-top"><span class="icon">🐧</span><span class="tag">DEBIAN LINUX</span></div>
+      <div>
+        <div class="app-title">WebVM Linux</div>
+        <div class="app-desc">Tarayıcı içi tam yetkili Linux terminali</div>
+      </div>
+    </a>
+
+    <a href="https://github.com" class="app-card">
+      <div class="card-top"><span class="icon">☁️</span><span class="tag">BULUT PC</span></div>
+      <div>
+        <div class="app-title">GitHub Codespaces</div>
+        <div class="app-desc">Bulut sunucu üzerinden tam ekran Chrome</div>
+      </div>
+    </a>
+
+    <a href="https://frogfind.com" class="app-card">
+      <div class="card-top"><span class="icon">🌐</span><span class="tag">HIZLI WEB</span></div>
+      <div>
+        <div class="app-title">FrogFind Arama</div>
+        <div class="app-desc">Düşük RAM tüketimli ultra hızlı arama motoru</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- KATEGORİ 2: SİNEMA, MEDYA VE OYUN -->
+  <div class="section-title"><span></span> Medya Akışı & Kumanda Uyumlu Oyunlar</div>
+  <div class="row">
+    <a href="https://instant.io" class="app-card">
+      <div class="card-top"><span class="icon">🎬</span><span class="tag">P2P STREAM</span></div>
+      <div>
+        <div class="app-title">Torrent Sinema</div>
+        <div class="app-desc">Depolama olmadan magnet link ile video izle</div>
+      </div>
+    </a>
+
+    <a href="https://play2048.co" class="app-card">
+      <div class="card-top"><span class="icon">🔢</span><span class="tag">D-PAD OYUN</span></div>
+      <div>
+        <div class="app-title">2048 Klasik</div>
+        <div class="app-desc">TV kumandası yön tuşlarıyla tam uyumlu</div>
+      </div>
+    </a>
+
+    <a href="https://hextris.io" class="app-card">
+      <div class="card-top"><span class="icon">🕹️</span><span class="tag">ARCADE</span></div>
+      <div>
+        <div class="app-title">Hextris Pro</div>
+        <div class="app-desc">Sağ / Sol yön tuşlu yüksek hızlı refleks oyunu</div>
+      </div>
+    </a>
+
+    <a href="https://flappybird.io" class="app-card">
+      <div class="card-top"><span class="icon">🐦</span><span class="tag">KLASİK</span></div>
+      <div>
+        <div class="app-title">Flappy Bird</div>
+        <div class="app-desc">Kumanda OK / Enter tuşu ile tek tuş oyun</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="footer">
+    <div>Gezinme: <span class="key-hint">▲ ▼ ◄ ►</span> Yön Tuşları &nbsp;|&nbsp; Seçim: <span class="key-hint">OK</span></div>
+    <div>Saphi HTML5 Engine • Sıfır Sunucu Mimarisi</div>
+  </div>
+
+<script>
+  // Canlı Saat ve Tarih Güncellemesi
+  function updateClock() {
+    var now = new Date();
+    var hours = String(now.getHours()).padStart(2, '0');
+    var minutes = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('clock').textContent = hours + ':' + minutes;
+
+    var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('date').textContent = now.toLocaleDateString('tr-TR', options);
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // Sayfa açıldığında kumanda odağını otomatik ilk karta ver
+  window.onload = function() {
+    var firstCard = document.getElementById('first-card');
+    if (firstCard) firstCard.focus();
+  };
+
+  // TV Kumandası Yön Tuşları (D-Pad) ile Akıllı Gezinme Desteği
+  document.addEventListener('keydown', function(e) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.app-card'));
+    var currentIndex = cards.indexOf(document.activeElement);
+    if (currentIndex === -1) {
+      if (cards.length > 0) cards[0].focus();
+      return;
+    }
+    if (e.keyCode === 39) { // Sağ Ok
+      e.preventDefault();
+      var next = (currentIndex + 1) % cards.length;
+      cards[next].focus();
+    } else if (e.keyCode === 37) { // Sol Ok
+      e.preventDefault();
+      var prev = (currentIndex - 1 + cards.length) % cards.length;
+      cards[prev].focus();
+    } else if (e.keyCode === 40) { // Aşağı Ok (4'lü satır atlama)
+      e.preventDefault();
+      var down = Math.min(currentIndex + 4, cards.length - 1);
+      cards[down].focus();
+    } else if (e.keyCode === 38) { // Yukarı Ok (4'lü satır atlama)
+      e.preventDefault();
+      var up = Math.max(currentIndex - 4, 0);
+      cards[up].focus();
+    }
+  });
+</script>
 </body>
 </html>
