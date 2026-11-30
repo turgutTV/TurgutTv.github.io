@@ -1,8 +1,13 @@
+
+
+
+
 {
   "name": "TurgutTV Chrome Desktop",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+    "ghcr.io/devcontainers/features/desktop-lite:1": {},
+    "ghcr.io/devcontainers-extra/features/google-chrome:1": {}
   },
   "forwardPorts":[6080],
   "portsAttributes": {
