@@ -1,0 +1,14 @@
+{
+  "name": "TurgutTV Chrome Desktop",
+  "image": "://microsoft.com",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts":,
+  "portsAttributes": {
+    "6080": {
+      "label": "Chrome Masaüstü",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
